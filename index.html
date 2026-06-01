@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>True Market Value | Broker Valuation Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="gold-text">HARVEEN</span> & ASSOCIATES
+            </div>
+            <div class="header-tagline">True Market Value Brokerage Suite</div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- Step 1: Landing Page (Address Input) -->
+            <section id="step-landing" class="step-section active">
+                <div class="hero-section">
+                    <h1 class="hero-title">Establish Your Home's <span class="gold-text italic">True Value</span></h1>
+                    <p class="hero-subtitle">Enter any property address to perform an AI-driven, professional-grade Comparable Sales Analysis.</p>
+                </div>
+                
+                <div class="search-card card">
+                    <form id="search-form" autocomplete="off">
+                        <div class="input-group">
+                            <label for="address-input">Property Address</label>
+                            <div class="search-input-wrapper">
+                                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                <input type="text" id="address-input" placeholder="e.g., 356 Shawn Pl" required>
+                                <button type="submit" class="btn btn-primary" id="btn-search">Begin Analysis</button>
+                            </div>
+                            <!-- Autocomplete Suggestions Dropdown -->
+                            <div id="autocomplete-list" class="autocomplete-items hidden"></div>
+                        </div>
+                    </form>
+                    <div class="preset-suggestions">
+                        <span class="suggestion-label">Sample properties:</span>
+                        <button class="preset-btn" data-address="356 Shawn Pl">356 Shawn Pl (Spreadsheet Demo)</button>
+                        <button class="preset-btn" data-address="12 Whispering Pines Dr">12 Whispering Pines Dr</button>
+                        <button class="preset-btn" data-address="84 Meadowbrook Ln">84 Meadowbrook Ln</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Property Setup & Upload -->
+            <section id="step-upload" class="step-section">
+                <div class="section-header">
+                    <button class="btn-back" id="back-to-landing">
+                        <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Change Address
+                    </button>
+                    <h2 class="section-title">Analyze <span id="display-address" class="gold-text"></span></h2>
+                </div>
+
+                <div class="upload-grid">
+                    <!-- Column 1: Public Assessor Records -->
+                    <div class="card spec-card">
+                        <div class="card-header-bar">Public Registry Profile</div>
+                        <div class="records-status">
+                            <span class="status-pulse"></span>
+                            <span class="status-label">County Assessor Records Verified</span>
+                        </div>
+                        <p class="card-desc">The baseline parameters below were fetched directly from the county registry database for this address.</p>
+                        
+                        <div class="public-records-grid">
+                            <div class="record-box">
+                                <span class="record-label">Bedrooms</span>
+                                <span class="record-value" id="spec-beds">--</span>
+                            </div>
+                            <div class="record-box">
+                                <span class="record-label">Bathrooms</span>
+                                <span class="record-value">
+                                    <span id="spec-baths-full">--</span> Full | <span id="spec-baths-half">--</span> Half
+                                </span>
+                            </div>
+                            <div class="record-box">
+                                <span class="record-label">Gross Living Area</span>
+                                <span class="record-value" id="spec-gla">--</span>
+                            </div>
+                            <div class="record-box">
+                                <span class="record-label">Lot Size</span>
+                                <span class="record-value" id="spec-acres">--</span>
+                            </div>
+                            <div class="record-box">
+                                <span class="record-label">Year Built</span>
+                                <span class="record-value" id="spec-year">--</span>
+                            </div>
+                            <div class="record-box">
+                                <span class="record-label">Location Type</span>
+                                <span class="record-value" id="spec-privacy">--</span>
+                            </div>
+                        </div>
+                        <div class="record-footer-note">
+                            <span>Assessor Filing ID: <strong id="record-reg-id" class="reg-id-text">#NJ-3958-356</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Media Dropzone -->
+                    <div class="card media-card">
+                        <div class="card-header-bar">Optional: Interior & Exterior Media</div>
+                        <p class="card-desc">Drag and drop photos or videos of the property. AI will scan features like updated kitchens, fireplaces, decks, and patios to refine adjustments.</p>
+                        
+                        <div id="dropzone" class="dropzone">
+                            <svg class="upload-cloud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            <p class="dropzone-text">Drag and drop property files here or <span class="browse-link">browse</span></p>
+                            <input type="file" id="file-input" multiple accept="image/*,video/*" class="hidden">
+                        </div>
+
+                        <!-- Uploaded Preview List -->
+                        <div id="preview-list" class="preview-list hidden"></div>
+
+                        <!-- Action buttons -->
+                        <div class="action-footer">
+                            <button class="btn btn-outline" id="skip-media-btn">Analyze Without Media</button>
+                            <button class="btn btn-primary" id="analyze-btn" disabled>Scan & Valuate Property</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: AI Scanner Simulation -->
+            <section id="step-scan" class="step-section">
+                <div class="scanning-container">
+                    <div class="scan-visuals">
+                        <div class="scanner-circle">
+                            <div class="scan-beam"></div>
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring-slow"></div>
+                            <div class="scan-status-text">AI VISION ACTIVE</div>
+                        </div>
+                        <div class="scan-media-preview-container">
+                            <img id="scanning-image-element" src="" class="hidden" alt="Scanning Preview">
+                            <div id="scanning-placeholder">SYSTEM READY</div>
+                        </div>
+                    </div>
+                    <div class="scan-console card">
+                        <div class="console-header">
+                            <div class="console-dot red"></div>
+                            <div class="console-dot yellow"></div>
+                            <div class="console-dot green"></div>
+                            <span class="console-title">Valuation Engine Terminal</span>
+                        </div>
+                        <div id="console-logs" class="console-logs"></div>
+                        <div class="scan-progress-bar-wrapper">
+                            <div id="scan-progress" class="scan-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Analysis Results & Reconciliation -->
+            <section id="step-results" class="step-section">
+                <div class="section-header">
+                    <button class="btn-back" id="back-to-setup">
+                        <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Adjust Specs & Media
+                    </button>
+                    <h2 class="section-title">Valuation & Recommendation Report</h2>
+                </div>
+
+                <div class="results-dashboard">
+                    <!-- Broker Letter & Suggestion -->
+                    <div class="card recommendation-card">
+                        <div class="recommendation-badge">Broker Evaluation</div>
+                        <div class="rec-grid">
+                            <div class="rec-letter">
+                                <h3>Listing Strategy Recommendation</h3>
+                                <p class="recommendation-narrative" id="rec-narrative">
+                                    <!-- Narrative generated dynamically in app.js -->
+                                </p>
+                            </div>
+                            <div class="pricing-summary-card">
+                                <div class="metric-block">
+                                    <span class="metric-label">Common Level Sales Price</span>
+                                    <span class="metric-val gold-text" id="result-common-level">---</span>
+                                    <span class="metric-sub">Average of Adjusted Comparables</span>
+                                </div>
+                                <div class="metric-divider"></div>
+                                <div class="metric-block">
+                                    <span class="metric-label">Suggested List Price</span>
+                                    <span class="metric-val green-text" id="result-suggested-list">---</span>
+                                    <span class="metric-sub">Strategic Marketplace Value</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spreadsheet Expansion Button -->
+                    <div class="cma-action-bar">
+                        <button class="btn btn-primary" id="toggle-cma-sheet">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                            View Comparable Sales Analysis Spreadsheet
+                        </button>
+                    </div>
+
+                    <!-- Excel Comparable Sales Spreadsheet Panel -->
+                    <div id="cma-spreadsheet-panel" class="cma-spreadsheet-panel card hidden">
+                        <div class="spreadsheet-header">
+                            <h3>COMPARABLE SALES ANALYSIS</h3>
+                            <div class="spreadsheet-actions">
+                                <span class="help-text">Click yellow cells to override and see instant updates</span>
+                                <button class="btn btn-outline btn-xs" id="reset-cma-btn">Reset Overrides</button>
+                            </div>
+                        </div>
+                        <div class="table-scroll-container">
+                            <table class="cma-table" id="cma-grid">
+                                <thead>
+                                    <tr>
+                                        <th class="col-item">ITEM</th>
+                                        <th class="col-subject highlight-column">SUBJECT PROPERTY</th>
+                                        <th class="col-comp">COMPARABLE SALE #1</th>
+                                        <th class="col-comp">COMPARABLE SALE #2</th>
+                                        <th class="col-comp">COMPARABLE SALE #3</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Reconciliation Footer -->
+                        <div class="reconciliation-footer">
+                            <div class="recon-block main-recon">
+                                <h4>RECONCILIATION</h4>
+                                <div class="recon-line">
+                                    <span class="label">Common Level Sales Price:</span>
+                                    <span class="val" id="sheet-common-level">$0</span>
+                                </div>
+                                <div class="recon-line highlight-markup">
+                                    <span class="label">Right Pricing! Mark-Up @ 3.0%:</span>
+                                    <span class="val" id="sheet-markup">$0</span>
+                                </div>
+                                <div class="recon-line highlight-final">
+                                    <span class="label">Right Pricing! List Price:</span>
+                                    <span class="val" id="sheet-list-price">$0</span>
+                                </div>
+                            </div>
+                            <div class="recon-block stats-recon">
+                                <div class="recon-line">
+                                    <span class="label">Low Sales Price:</span>
+                                    <span class="val" id="sheet-low-price">$0</span>
+                                </div>
+                                <div class="recon-line">
+                                    <span class="label">High Sales Price:</span>
+                                    <span class="val" id="sheet-high-price">$0</span>
+                                </div>
+                                <div class="recon-line">
+                                    <span class="label">Tax Asmt Price:</span>
+                                    <span class="val" id="sheet-tax-asmt">$0</span>
+                                </div>
+                            </div>
+                            <div class="recon-disclaimer">
+                                This analysis is only a calculation using comparative market data for making a pricing recommendation, and is not an appraisal.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            &copy; 2026 Harveen & Associates Real Estate Brokerage. All rights reserved. Valuation tool powered by Antigravity Broker AI.
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
